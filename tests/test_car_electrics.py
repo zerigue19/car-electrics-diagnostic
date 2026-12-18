@@ -179,8 +179,7 @@ class ChecklistTests(unittest.TestCase):
         )
         for key, checklist in ce.CHECKLISTS.items():
             self.assertGreaterEqual(len(checklist.steps), 5, key)
-            self.assertTrue(checklist.title_en.strip(), key)
-            self.assertTrue(checklist.title_ar.strip(), key)
+            self.assertTrue(checklist.title.strip(), key)
             self.assertTrue(checklist.safety.strip(), key)
             for expected_number, step in enumerate(checklist.steps, start=1):
                 self.assertEqual(step.step, expected_number, key)

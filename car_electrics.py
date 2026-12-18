@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-car-electrics-diagnostic — مساعد تشخيص كهرباء سيارات
+car-electrics-diagnostic — car electrics diagnostic assistant
 Developer: Zeraig Amine
 
 Python 3 standard library only. No network access.
@@ -453,8 +453,7 @@ class ChecklistStep:
 @dataclass
 class Checklist:
     key: str
-    title_en: str
-    title_ar: str
+    title: str
     safety: str
     steps: List[ChecklistStep]
 
@@ -470,8 +469,7 @@ _SAFETY_COMMON = (
 CHECKLISTS: Dict[str, Checklist] = {
     "no-crank": Checklist(
         key="no-crank",
-        title_en="Engine does not crank (no-crank / starter does not turn)",
-        title_ar="المحرك لا يدور (لا يوجد دوران من بادئ التشغيل)",
+        title="Engine does not crank (no-crank / starter does not turn)",
         safety=_SAFETY_COMMON,
         steps=[
             ChecklistStep(
@@ -559,8 +557,7 @@ CHECKLISTS: Dict[str, Checklist] = {
     ),
     "charging": Checklist(
         key="charging",
-        title_en="Charging-system problem (battery goes flat / charge warning)",
-        title_ar="مشكلة شحن / مولّد (البطارية تفرغ أو لمبة الشحن مضيئة)",
+        title="Charging-system problem (battery goes flat / charge warning)",
         safety=_SAFETY_COMMON,
         steps=[
             ChecklistStep(
@@ -643,8 +640,7 @@ CHECKLISTS: Dict[str, Checklist] = {
     ),
     "parasitic-drain": Checklist(
         key="parasitic-drain",
-        title_en="Parasitic drain flattening the battery while parked",
-        title_ar="تسرب تيار يفرّغ البطارية أثناء الوقوف",
+        title="Parasitic drain flattening the battery while parked",
         safety=_SAFETY_COMMON,
         steps=[
             ChecklistStep(
@@ -770,8 +766,7 @@ def format_text_report(title: str, payload: Any) -> str:
     ]
     result = report["result"]
     if "steps" in result:  # a checklist
-        lines.append(f"{result['title_en']}")
-        lines.append(f"{result['title_ar']}")
+        lines.append(f"{result['title']}")
         lines.append("")
         lines.append(result["safety"])
         for step in result["steps"]:
@@ -835,8 +830,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=TOOL_NAME,
         description=(
-            f"{TOOL_NAME} {__version__} — car electrics diagnostic assistant "
-            f"(مساعد تشخيص كهرباء سيارات). Developer: {DEVELOPER}. "
+            f"{TOOL_NAME} {__version__} — car electrics diagnostic assistant. "
+            f"Developer: {DEVELOPER}. "
             "Standard library only, no network. Reference values are generic "
             "approximate indicators, not manufacturer specifications."
         ),
@@ -941,7 +936,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if args.list or not args.name:
                 listing = {
                     "checklists": [
-                        {"key": c.key, "title_en": c.title_en, "title_ar": c.title_ar,
+                        {"key": c.key, "title": c.title,
                          "steps": len(c.steps)}
                         for c in CHECKLISTS.values()
                     ]

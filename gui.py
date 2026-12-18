@@ -59,7 +59,7 @@ class CalculatorTab(ttk.Frame):
             self._entries[label] = entry
 
         button_row = len(fields)
-        ttk.Button(self, text="Calculate / احسب", command=self._on_calculate).grid(
+        ttk.Button(self, text="Calculate", command=self._on_calculate).grid(
             row=button_row, column=0, columnspan=2, pady=8, sticky="w"
         )
         self._output = tk.Text(self, width=72, height=16, wrap="word")
@@ -73,7 +73,7 @@ class CalculatorTab(ttk.Frame):
             result = self._compute(values)
             text = ce.format_text_report(self._title, result)
         except ValueError as exc:
-            messagebox.showerror("Input error / خطأ في الإدخال", str(exc))
+            messagebox.showerror("Input error", str(exc))
             return
         self._output.delete("1.0", tk.END)
         self._output.insert(tk.END, text)
@@ -83,18 +83,18 @@ class ChecklistTab(ttk.Frame):
     def __init__(self, parent: tk.Widget) -> None:
         super().__init__(parent, padding=10)
         self._keys = sorted(ce.CHECKLISTS)
-        ttk.Label(self, text="Checklist / قائمة فحص:").grid(row=0, column=0, sticky="w")
+        ttk.Label(self, text="Checklist:").grid(row=0, column=0, sticky="w")
         self._choice = ttk.Combobox(
             self,
             state="readonly",
             width=52,
             values=[
-                f"{key} — {ce.CHECKLISTS[key].title_en}" for key in self._keys
+                f"{key} — {ce.CHECKLISTS[key].title}" for key in self._keys
             ],
         )
         self._choice.current(0)
         self._choice.grid(row=0, column=1, sticky="w", padx=6)
-        ttk.Button(self, text="Show / اعرض", command=self._on_show).grid(
+        ttk.Button(self, text="Show", command=self._on_show).grid(
             row=0, column=2, sticky="w"
         )
         self._output = tk.Text(self, width=88, height=26, wrap="word")
